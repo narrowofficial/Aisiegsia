@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Gift For You 🎁</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 40px 25px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 15px;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+    }
+
+    .gift-container {
+      cursor: pointer;
+      user-select: none;
+      margin: 20px 0 30px;
+    }
+
+    .gift-icon {
+      font-size: 110px;
+      display: inline-block;
+      animation: wobble 1.8s infinite ease-in-out;
+      filter: drop-shadow(0 10px 15px rgba(255, 193, 7, 0.3));
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-8deg) scale(1.05); }
+      50% { transform: rotate(8deg) scale(1.05); }
+      75% { transform: rotate(-4deg) scale(1.02); }
+    }
+
+    .open-btn {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+      border: none;
+      padding: 15px 36px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(255, 75, 43, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .open-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Surprise Section */
+    .surprise-section {
+      display: none;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .fingers {
+      font-size: 56px;
+      letter-spacing: 6px;
+      margin: 25px 0;
+      display: block;
+      animation: bounce 0.8s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-12px); }
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 12px 24px;
+      font-size: 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Initial Gift View -->
+    <div id="giftView">
+      <h1>Surprise For You! 🎉</h1>
+      <p>Kisi ne tumhare liye ek special gift bheja hai. Neeche click karke kholo!</p>
+      
+      <div class="gift-container" onclick="openGift()">
+        <span class="gift-icon">🎁</span>
+      </div>
+
+      <button class="open-btn" onclick="openGift()">Open Gift</button>
+    </div>
+
+    <!-- Revealed View -->
+    <div id="surpriseView" class="surprise-section">
+      <h1>Ye Lo Tumhara Gift! 😂</h1>
+      <span class="fingers">🖕🖕🖕🖕</span>
+      <p>Surprise pasand aaya?</p>
+      <button class="reset-btn" onclick="resetGift()">Wapas Pack Karo</button>
+    </div>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById('giftView').style.display = 'none';
+      document.getElementById('surpriseView').style.display = 'block';
+    }
+
+    function resetGift() {
+      document.getElementById('surpriseView').style.display = 'none';
+      document.getElementById('giftView').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
